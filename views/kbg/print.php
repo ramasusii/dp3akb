@@ -18,6 +18,14 @@ $formatAnswer = function ($value) {
 
     return (string) $value;
 };
+
+$hiddenTechnicalKeys = [
+    'q2_6_lat',
+    'q2_6_lng',
+    'q2_6_alt',
+    'q2_6_acc',
+];
+
 ?>
 <!doctype html>
 <html lang="id">
@@ -303,14 +311,12 @@ $formatAnswer = function ($value) {
         </div>
 
         <div>
-            <span>Koordinat</span>
+            <span>Titik Lokasi</span>
             <strong>
-                <?= Html::encode(
-                    $model->latitude !== null
+                <?= $model->latitude !== null
                     && $model->longitude !== null
-                        ? $model->latitude . ', ' . $model->longitude
-                        : '-'
-                ) ?>
+                        ? 'Lokasi tersimpan'
+                        : 'Belum diambil' ?>
             </strong>
         </div>
 
@@ -324,6 +330,10 @@ $formatAnswer = function ($value) {
 
         foreach ($section['questions'] as $question) {
             $key = $question['key'];
+
+            if (in_array($key, $hiddenTechnicalKeys, true)) {
+                continue;
+            }
 
             if (!array_key_exists($key, $answerMap)) {
                 continue;

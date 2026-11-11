@@ -44,7 +44,17 @@ $subheadings = [
         'q5_12a' => 'Keberfungsian Layanan Pascabencana',
         'q5_13' => 'Catatan Tambahan',
     ],
+
 ];
+$hiddenLocationKeys = [
+    'q2_6_lat',
+    'q2_6_lng',
+    'q2_6_alt',
+    'q2_6_acc',
+];
+
+$hasSavedLocation = !empty($answerMap['q2_6_lat'])
+    && !empty($answerMap['q2_6_lng']);
 ?>
 
 <div class="kbg-page">
@@ -245,20 +255,22 @@ $subheadings = [
                     <div class="kbg-location-tools">
                         <div>
                             <strong>
-                                <i class="fa fa-crosshairs"></i>
-                                Titik Lokasi Pos Pengungsian
+                                <i class="fa fa-map-marker"></i>
+                                Lokasi Pos Pengungsian
                             </strong>
 
                             <p>
-                                Izinkan browser mengakses lokasi perangkat
-                                untuk mengisi koordinat secara otomatis.
+                                Gunakan tombol Ambil Lokasi untuk menyimpan
+                                titik lokasi pos secara otomatis.
                             </p>
 
                             <span
                                 id="kbgLocationStatus"
                                 class="kbg-location-status"
                             >
-                                Koordinat juga dapat diisi manual.
+                                <?= $hasSavedLocation
+                                    ? 'Lokasi sudah tersimpan.'
+                                    : 'Lokasi belum diambil.' ?>
                             </span>
                         </div>
 
@@ -275,35 +287,69 @@ $subheadings = [
                 <?php endif; ?>
 
 
-                <div class="row">
+                <?php if ($step === 2): ?>
 
-                    <?php foreach ($section['questions'] as $question): ?>
+                    <?= $this->render('_demography_compact', [
+                        'answerMap' => $answerMap,
+                    ]) ?>
 
-                        <?php
-                        if (isset(
-                            $subheadings[$step][$question['key']]
-                        )):
-                        ?>
+                <?php else: ?>
 
-                            <div class="col-md-12">
-                                <div class="kbg-subheading">
-                                    <i class="fa fa-angle-right"></i>
-                                    <?= Html::encode(
-                                        $subheadings[$step][$question['key']]
-                                    ) ?>
+                    <div class="row">
+
+                        <?php foreach ($section['questions'] as $question): ?>
+
+                            <?php
+                            if (in_array(
+                                $question['key'],
+                                $hiddenLocationKeys,
+                                true
+                            )):
+                                $hiddenValue = array_key_exists(
+                                    $question['key'],
+                                    $answerMap
+                                )
+                                    ? $answerMap[$question['key']]
+                                    : '';
+                            ?>
+
+                                <?= Html::hiddenInput(
+                                    'answers[' . $question['key'] . ']',
+                                    is_array($hiddenValue)
+                                        ? ''
+                                        : $hiddenValue
+                                ) ?>
+
+                                <?php continue; ?>
+                            <?php endif; ?>
+
+                            <?php
+                            if (isset(
+                                $subheadings[$step][$question['key']]
+                            )):
+                            ?>
+
+                                <div class="col-md-12">
+                                    <div class="kbg-subheading">
+                                        <i class="fa fa-angle-right"></i>
+                                        <?= Html::encode(
+                                            $subheadings[$step][$question['key']]
+                                        ) ?>
+                                    </div>
                                 </div>
-                            </div>
 
-                        <?php endif; ?>
+                            <?php endif; ?>
 
-                        <?= $this->render('_question', [
-                            'question' => $question,
-                            'answerMap' => $answerMap,
-                        ]) ?>
+                            <?= $this->render('_question', [
+                                'question' => $question,
+                                'answerMap' => $answerMap,
+                            ]) ?>
 
-                    <?php endforeach; ?>
+                        <?php endforeach; ?>
 
-                </div>
+                    </div>
+
+                <?php endif; ?>
 
             </div>
 
@@ -606,7 +652,7 @@ $subheadings = [
 
                 if (!navigator.geolocation) {
                     status.textContent =
-                        'Browser tidak mendukung geolocation.';
+                        'Perangkat ini belum mendukung pengambilan lokasi.';
                     return;
                 }
 
@@ -648,18 +694,15 @@ $subheadings = [
                         );
 
                         status.textContent =
-                            'Lokasi berhasil diambil'
-                            + ' (akurasi ±'
-                            + Math.round(coords.accuracy)
-                            + ' m).';
+                            'Lokasi berhasil disimpan.';
 
                         locationButton.disabled = false;
                         scheduleAutosave();
                     },
                     function (error) {
                         var messages = {
-                            1: 'Izin lokasi ditolak.',
-                            2: 'Lokasi tidak tersedia.',
+                            1: 'Izin lokasi belum diberikan.',
+                            2: 'Lokasi perangkat belum tersedia.',
                             3: 'Pengambilan lokasi terlalu lama.'
                         };
 

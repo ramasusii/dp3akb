@@ -23,6 +23,14 @@ $formatAnswer = function ($value) {
 
     return (string) $value;
 };
+
+$hiddenTechnicalKeys = [
+    'q2_6_lat',
+    'q2_6_lng',
+    'q2_6_alt',
+    'q2_6_acc',
+];
+
 ?>
 
 <div class="kbg-page">
@@ -194,6 +202,10 @@ $formatAnswer = function ($value) {
                 foreach ($section['questions'] as $question) {
                     $key = $question['key'];
 
+                    if (in_array($key, $hiddenTechnicalKeys, true)) {
+                        continue;
+                    }
+
                     if (array_key_exists($key, $answerMap)
                         && app\models\KbgQuestionnaire::isAnswered(
                             $answerMap[$key]
@@ -230,6 +242,10 @@ $formatAnswer = function ($value) {
 
                             <?php
                             $key = $question['key'];
+
+                            if (in_array($key, $hiddenTechnicalKeys, true)) {
+                                continue;
+                            }
 
                             if (!array_key_exists(
                                 $key,
@@ -407,19 +423,16 @@ $formatAnswer = function ($value) {
                 </div>
 
                 <div class="kbg-meta-item" style="margin-bottom:8px;">
-                    <span>Koordinat</span>
+                    <span>Titik Lokasi</span>
                     <strong>
                         <?php if (
                             $model->latitude !== null
                             && $model->longitude !== null
                         ): ?>
-                            <?= Html::encode(
-                                $model->latitude
-                                . ', '
-                                . $model->longitude
-                            ) ?>
+                            <i class="fa fa-check-circle" style="color:#1b8a5a;margin-right:4px;"></i>
+                            Lokasi tersimpan
                         <?php else: ?>
-                            -
+                            Belum diambil
                         <?php endif; ?>
                     </strong>
                 </div>

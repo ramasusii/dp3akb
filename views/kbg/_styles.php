@@ -1288,4 +1288,300 @@ textarea.kbg-control {
         width: 100%;
     }
 }
+
+
+/* =========================================================
+   DEMOGRAFI RINGKAS - UI DEMO PIMPINAN
+   Tidak mengubah key/struktur data lama.
+========================================================= */
+.kbg-demo-simple-intro {
+    display: flex;
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    align-items: flex-start;
+    gap: 12px;
+    background: #f7faff;
+    border: 1px solid #dfe8f6;
+    border-radius: 14px;
+}
+
+.kbg-demo-simple-icon {
+    display: flex;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    align-items: center;
+    justify-content: center;
+    color: #0d4ba8;
+    background: #eaf2ff;
+    border-radius: 11px;
+}
+
+.kbg-demo-simple-intro strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #24344b;
+    font-size: 12px;
+}
+
+.kbg-demo-simple-intro p {
+    margin: 0;
+    color: #738096;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.kbg-demo-summary-grid {
+    display: grid;
+    margin-bottom: 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.kbg-demo-field-card,
+.kbg-demo-mini-field {
+    padding: 13px;
+    background: #fff;
+    border: 1px solid #e1e7ef;
+    border-radius: 13px;
+}
+
+.kbg-demo-field-card label,
+.kbg-demo-mini-field label {
+    display: flex;
+    margin-bottom: 8px;
+    align-items: center;
+    gap: 7px;
+    color: #334157;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.kbg-demo-heading {
+    margin-top: 8px;
+}
+
+.kbg-demo-table-card {
+    margin-bottom: 18px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e1e7ef;
+    border-radius: 14px;
+}
+
+.kbg-demo-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.kbg-demo-demography-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.kbg-demo-demography-table th,
+.kbg-demo-demography-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #edf1f5;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.kbg-demo-demography-table th {
+    color: #637087;
+    background: #f6f8fc;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+
+.kbg-demo-demography-table th small {
+    color: #9aa3b0;
+    font-size: 8px;
+    font-weight: 600;
+}
+
+.kbg-demo-demography-table td:first-child {
+    color: #344157;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.kbg-demo-demography-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.kbg-demo-number {
+    min-width: 110px;
+}
+
+.kbg-demo-auto-summary {
+    display: grid;
+    padding: 12px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    background: #fbfcff;
+    border-top: 1px solid #edf1f5;
+}
+
+.kbg-demo-auto-summary > div {
+    padding: 9px 8px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e5eaf2;
+    border-radius: 10px;
+}
+
+.kbg-demo-auto-summary span {
+    display: block;
+    margin-bottom: 2px;
+    color: #8791a2;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.kbg-demo-auto-summary strong {
+    color: #0d4ba8;
+    font-size: 14px;
+}
+
+.kbg-demo-helper-note {
+    padding: 9px 12px 11px;
+    color: #7b8798;
+    background: #fbfcff;
+    border-top: 1px solid #edf1f5;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.kbg-demo-helper-note i {
+    margin-right: 5px;
+    color: #0d4ba8;
+}
+
+.kbg-demo-disability-grid {
+    display: grid;
+    margin-bottom: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.kbg-demo-detail-box {
+    margin-top: 10px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e1e7ef;
+    border-radius: 14px;
+}
+
+.kbg-demo-detail-box summary {
+    display: flex;
+    padding: 13px 15px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #344157;
+    background: #f8faff;
+    cursor: pointer;
+    list-style: none;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.kbg-demo-detail-box summary::-webkit-details-marker {
+    display: none;
+}
+
+.kbg-demo-detail-box summary i {
+    margin-right: 6px;
+    color: #0d4ba8;
+}
+
+.kbg-demo-detail-box summary small {
+    color: #8a95a7;
+    font-size: 8px;
+    font-weight: 600;
+}
+
+.kbg-demo-detail-body {
+    padding: 0;
+}
+
+@media (max-width: 991px) {
+    .kbg-demo-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kbg-demo-auto-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .kbg-demo-disability-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .kbg-demo-summary-grid,
+    .kbg-demo-disability-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kbg-demo-auto-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kbg-demo-simple-intro {
+        padding: 12px;
+    }
+
+    .kbg-demo-demography-table thead {
+        display: none;
+    }
+
+    .kbg-demo-demography-table,
+    .kbg-demo-demography-table tbody,
+    .kbg-demo-demography-table tr,
+    .kbg-demo-demography-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .kbg-demo-demography-table tr {
+        padding: 10px 12px;
+        border-bottom: 1px solid #edf1f5;
+    }
+
+    .kbg-demo-demography-table td {
+        display: grid;
+        padding: 5px 0;
+        grid-template-columns: 115px minmax(0, 1fr);
+        gap: 10px;
+        border-bottom: 0;
+    }
+
+    .kbg-demo-demography-table td::before {
+        content: attr(data-label);
+        color: #7e899a;
+        font-size: 8.5px;
+        font-weight: 700;
+    }
+
+    .kbg-demo-demography-table td:first-child {
+        padding-bottom: 8px;
+        color: #25344a;
+        font-size: 11px;
+    }
+
+    .kbg-demo-number {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .kbg-demo-detail-box summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
 </style>
