@@ -3578,14 +3578,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 <h3><i class="bi bi-clipboard-check"></i> Survei Kepuasan Masyarakat</h3>
                 
                 <div class="card-premium-skm">
-                    <a href="https://bit.ly/SurveyUPTPPA2026" target="_blank" class="text-decoration-none">
+                    <a href="https://skm.go.id/share/instansi/9bdfb74c-5af2-4a02-bd8d-8f89ed824c69/1" target="_blank" class="text-decoration-none">
                         
                         <div class="card-skm-content">
                             <h4 class="card-skm-title">SURVEI KEPUASAN MASYARAKAT (SKM)</h4>
                             <p class="card-skm-desc">Bantu kami meningkatkan kualitas pelayanan dengan mengisi survei ini</p>
                             
                             <div class="barcode-wrapper">
-                                <img src="<?= Yii::$app->request->baseUrl ?>/web/img/survey.png" 
+                                <img src="<?= Yii::$app->request->baseUrl ?>/web/img/qr-survey-Pelayanan-new.png" 
                                     alt="Barcode SKM" 
                                     class="barcode-img">
                                 <small class="d-block mt-2 text-muted">Scan atau klik untuk akses survei</small>
@@ -3593,7 +3593,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             
                             <div class="card-skm-footer">
                                 <span class="badge bg-primary">
-                                    <i class="bi bi-link-45deg"></i> bit.ly/SurveyUPTPPA2026
+                                    <i class="bi bi-link-45deg"></i> bit.ly/SurveiDP3AKB2026
                                 </span>
                             </div>
                         </div>
