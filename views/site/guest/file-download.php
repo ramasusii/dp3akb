@@ -12,6 +12,12 @@ $kategoriDokumen = [
         'deskripsi' => 'Publikasi profil, data gender dan anak, serta dokumen pembangunan keluarga.',
         'documents' => [
             [
+                'title' => 'Buku Profil Gender Sumut 2025',
+                'year' => '2025',
+                'file' => 'profil-gender-sumut-2025.pdf',
+                'desc' => 'Buku Profil Gender Provinsi Sumatera Utara Tahun 2025.',
+            ],
+            [
                 'title' => 'Profil Bangga Kencana Sumut 2025',
                 'year' => '2025',
                 'file' => 'profil-bangga-kencana-sumut-2025.pdf',
@@ -147,6 +153,18 @@ $kategoriDokumen = [
         'icon' => 'bi-cash-coin',
         'deskripsi' => 'Dokumen laporan keuangan dinas yang tersedia untuk publik.',
         'documents' => [
+            [
+                'title' => 'Laporan Keuangan 2025',
+                'year' => '2025',
+                'file' => 'lk2025.pdf',
+                'desc' => 'Laporan Realisasi Anggaran Pendapatan dan Belanja Daerah Tahun Anggaran 2025.',
+            ],
+            [
+                'title' => 'Laporan Keuangan 2024',
+                'year' => '2024',
+                'file' => 'lk2024.pdf',
+                'desc' => 'Laporan Realisasi Anggaran Pendapatan dan Belanja Daerah Tahun Anggaran 2024.',
+            ],
             [
                 'title' => 'Laporan Keuangan 2023',
                 'year' => '2023',
@@ -1345,6 +1363,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const searchInput = document.getElementById('documentSearch');
     const clearButton = document.getElementById('clearDocumentSearch');
+
     const filterButtons = Array.from(
         document.querySelectorAll('.filter-chip')
     );
@@ -1357,6 +1376,12 @@ document.addEventListener('DOMContentLoaded', function () {
         'documentEmptyState'
     );
 
+    /*
+     * Filter kategori yang dipilih user.
+     * Saat kolom pencarian berisi keyword, pencarian SELALU
+     * dilakukan ke seluruh kategori agar hasil tidak terkunci
+     * oleh tab/kategori yang sebelumnya dipilih.
+     */
     let activeFilter = 'all';
 
 
@@ -1368,9 +1393,63 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
+    /*
+     * Pastikan elemen AOS yang baru dimunculkan setelah filter
+     * tidak tertinggal dalam keadaan opacity: 0 / seolah masih loading.
+     */
+    function refreshVisibleAnimations() {
+
+        const visibleAnimatedElements = document.querySelectorAll(
+            '.document-category:not([hidden]) [data-aos]'
+        );
+
+        visibleAnimatedElements.forEach(function (element) {
+            element.classList.add('aos-animate');
+        });
+
+        if (
+            window.AOS
+            && typeof window.AOS.refreshHard === 'function'
+        ) {
+            window.setTimeout(function () {
+                window.AOS.refreshHard();
+            }, 30);
+        } else if (
+            window.AOS
+            && typeof window.AOS.refresh === 'function'
+        ) {
+            window.setTimeout(function () {
+                window.AOS.refresh();
+            }, 30);
+        }
+    }
+
+
+    function setActiveChip(filter) {
+
+        filterButtons.forEach(function (button) {
+            button.classList.toggle(
+                'active',
+                button.dataset.filter === filter
+            );
+        });
+    }
+
+
     function updateDocuments() {
 
         const query = normalizeText(searchInput.value);
+
+        /*
+         * Kalau sedang mencari keyword, abaikan filter kategori.
+         * Jadi walaupun sebelumnya user klik LAKIP, keyword "Renja"
+         * tetap menemukan file Renja.
+         */
+        const effectiveFilter =
+            query !== ''
+                ? 'all'
+                : activeFilter;
+
         let totalVisible = 0;
 
         categories.forEach(function (category) {
@@ -1379,8 +1458,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 category.dataset.category;
 
             const categoryMatches =
-                activeFilter === 'all'
-                || activeFilter === categorySlug;
+                effectiveFilter === 'all'
+                || effectiveFilter === categorySlug;
 
             const cards = Array.from(
                 category.querySelectorAll(
@@ -1413,12 +1492,30 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
 
+            /*
+             * Kategori hanya ditampilkan jika minimal ada satu
+             * file yang sesuai. Ini mencegah heading kategori kosong.
+             */
             category.hidden =
                 visibleInCategory === 0;
         });
 
+
+        /*
+         * Saat mengetik keyword, visual tab "Semua" ikut aktif
+         * supaya jelas bahwa pencarian sedang lintas kategori.
+         */
+        if (query !== '') {
+            setActiveChip('all');
+        } else {
+            setActiveChip(activeFilter);
+        }
+
+
         emptyState.hidden =
             totalVisible !== 0;
+
+        refreshVisibleAnimations();
     }
 
 
@@ -1431,15 +1528,18 @@ document.addEventListener('DOMContentLoaded', function () {
                 activeFilter =
                     this.dataset.filter;
 
-                filterButtons.forEach(
-                    function (item) {
-                        item.classList.remove(
-                            'active'
-                        );
-                    }
-                );
-
-                this.classList.add('active');
+                /*
+                 * Jika user sedang mengetik pencarian, hasil tetap
+                 * global. Tab yang dipilih baru berlaku setelah
+                 * pencarian dikosongkan.
+                 */
+                if (
+                    normalizeText(searchInput.value) === ''
+                ) {
+                    setActiveChip(activeFilter);
+                } else {
+                    setActiveChip('all');
+                }
 
                 updateDocuments();
             }
@@ -1449,7 +1549,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     searchInput.addEventListener(
         'input',
-        updateDocuments
+        function () {
+            updateDocuments();
+        }
     );
 
 
@@ -1458,11 +1560,27 @@ document.addEventListener('DOMContentLoaded', function () {
         function () {
 
             searchInput.value = '';
+
+            /*
+             * Setelah pencarian dihapus, kembali ke Semua agar
+             * user tidak mendapati halaman terlihat kosong akibat
+             * kategori lama yang masih tersimpan.
+             */
+            activeFilter = 'all';
+            setActiveChip('all');
+
             searchInput.focus();
 
             updateDocuments();
         }
     );
+
+
+    /*
+     * Initial state.
+     */
+    setActiveChip('all');
+    updateDocuments();
 
 });
 </script>
