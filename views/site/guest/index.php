@@ -881,6 +881,273 @@ $getNamaKategori = function ($berita) {
         justify-content: center;
     }
 }
+
+
+/* ==========================================================
+   INFOGRAFIS STANDAR PELAYANAN
+========================================================== */
+.sp2026-infographic-btn {
+    display: inline-flex;
+    margin-top: 12px;
+    padding: 7px 10px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #0a3594;
+    background: #f3f6ff;
+    border: 1px solid #d7e2fb;
+    border-radius: 9px;
+    font-size: 8.5px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.sp2026-infographic-btn:hover {
+    color: #ffffff;
+    background: #0a3594;
+    border-color: #0a3594;
+    box-shadow: 0 7px 16px rgba(10, 53, 148, .16);
+    transform: translateY(-1px);
+}
+
+.sp2026-infographic-btn i {
+    font-size: 11px;
+}
+
+.sp2026-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.sp2026-modal.is-open {
+    display: flex;
+}
+
+.sp2026-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 19, 44, .72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.sp2026-modal-dialog {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: min(920px, 94vw);
+    max-height: 92vh;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: 24px;
+    box-shadow: 0 30px 80px rgba(4, 18, 55, .34);
+    animation: sp2026ModalIn .23s ease;
+}
+
+@keyframes sp2026ModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.sp2026-modal-header {
+    display: flex;
+    padding: 18px 20px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: linear-gradient(135deg, #071e6d, #0d3ba4);
+}
+
+.sp2026-modal-header span {
+    display: block;
+    margin-bottom: 3px;
+    color: rgba(255, 255, 255, .65);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sp2026-modal-header h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.sp2026-modal-close {
+    display: flex;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: rgba(255, 255, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 11px;
+    cursor: pointer;
+}
+
+.sp2026-modal-close:hover {
+    background: rgba(255, 255, 255, .20);
+}
+
+.sp2026-modal-body {
+    min-height: 260px;
+    padding: 18px;
+    overflow-y: auto;
+    background: #f4f7fc;
+}
+
+.sp2026-modal-image-wrap {
+    position: relative;
+    display: flex;
+    min-height: 300px;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e0e6ef;
+    border-radius: 17px;
+}
+
+.sp2026-modal-image-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.sp2026-modal-image-wrap img.is-loaded {
+    opacity: 1;
+}
+
+.sp2026-image-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 9px;
+    color: #728097;
+    background: #ffffff;
+    font-size: 10px;
+}
+
+.sp2026-image-loading.is-hidden {
+    display: none;
+}
+
+.sp2026-modal-footer {
+    display: flex;
+    padding: 14px 18px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: #ffffff;
+    border-top: 1px solid #e4e9f1;
+}
+
+.sp2026-modal-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #788497;
+    font-size: 9px;
+    line-height: 1.45;
+}
+
+.sp2026-modal-note i {
+    color: #0a3594;
+}
+
+.sp2026-modal-download {
+    display: inline-flex;
+    flex: 0 0 auto;
+    padding: 9px 13px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #ffffff !important;
+    background: #0a3594;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 800;
+    text-decoration: none !important;
+}
+
+.sp2026-modal-download:hover {
+    color: #ffffff !important;
+    background: #07266f;
+}
+
+body.sp2026-modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 767px) {
+    .sp2026-modal {
+        padding: 10px;
+        align-items: flex-end;
+    }
+
+    .sp2026-modal-dialog {
+        width: 100%;
+        max-height: 94vh;
+        border-radius: 21px 21px 14px 14px;
+    }
+
+    .sp2026-modal-header {
+        padding: 15px 16px;
+    }
+
+    .sp2026-modal-header h3 {
+        font-size: 15px;
+    }
+
+    .sp2026-modal-body {
+        padding: 10px;
+    }
+
+    .sp2026-modal-image-wrap {
+        min-height: 230px;
+        border-radius: 14px;
+    }
+
+    .sp2026-modal-footer {
+        padding: 12px;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .sp2026-modal-download {
+        width: 100%;
+        min-height: 41px;
+    }
+}
+
 </style>
 <main class="main">
     <section
@@ -2017,6 +2284,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         Fasilitasi permohonan narasumber untuk
                         kegiatan instansi maupun organisasi.
                     </p>
+                    <button
+                        type="button"
+                        class="sp2026-infographic-btn"
+                        data-title="Permintaan Narasumber"
+                        data-image="<?= Yii::$app->request->baseUrl ?>/web/img/standar-pelayanan/layanan-permintaan-narasumber.png"
+                    >
+                        <i class="bi bi-image"></i>
+                        Lihat Infografis
+                    </button>
                 </div>
 
             </div>
@@ -2044,6 +2320,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         Pelayanan sosialisasi program dan kebijakan
                         bidang PPPA serta Keluarga Berencana.
                     </p>
+                    <button
+                        type="button"
+                        class="sp2026-infographic-btn"
+                        data-title="Permintaan Sosialisasi"
+                        data-image="<?= Yii::$app->request->baseUrl ?>/web/img/standar-pelayanan/layanan-permintaan-sosialisasi.png"
+                    >
+                        <i class="bi bi-image"></i>
+                        Lihat Infografis
+                    </button>
                 </div>
 
             </div>
@@ -2071,6 +2356,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         Pelayanan permintaan informasi dan data
                         publik sesuai ketentuan yang berlaku.
                     </p>
+                    <button
+                        type="button"
+                        class="sp2026-infographic-btn"
+                        data-title="Permintaan Data"
+                        data-image="<?= Yii::$app->request->baseUrl ?>/web/img/standar-pelayanan/layanan-permintaan-data.png"
+                    >
+                        <i class="bi bi-image"></i>
+                        Lihat Infografis
+                    </button>
                 </div>
 
             </div>
@@ -2129,6 +2423,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         Penerimaan dan identifikasi awal pengaduan
                         kasus perempuan dan anak.
                     </p>
+                    <button
+                        type="button"
+                        class="sp2026-infographic-btn"
+                        data-title="Pengaduan Masyarakat"
+                        data-image="<?= Yii::$app->request->baseUrl ?>/web/img/standar-pelayanan/layanan-pengaduan-masyarakat.png"
+                    >
+                        <i class="bi bi-image"></i>
+                        Lihat Infografis
+                    </button>
                 </div>
 
             </div>
@@ -2156,6 +2459,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         Penjangkauan penerima manfaat yang
                         membutuhkan layanan perlindungan.
                     </p>
+                    <button
+                        type="button"
+                        class="sp2026-infographic-btn"
+                        data-title="Penjangkauan Korban"
+                        data-image="<?= Yii::$app->request->baseUrl ?>/web/img/standar-pelayanan/layanan-penjangkauan-korban.png"
+                    >
+                        <i class="bi bi-image"></i>
+                        Lihat Infografis
+                    </button>
                 </div>
 
             </div>
@@ -2183,6 +2495,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         Pengelolaan dan koordinasi tindak lanjut
                         kasus sesuai kebutuhan penerima manfaat.
                     </p>
+                    <button
+                        type="button"
+                        class="sp2026-infographic-btn"
+                        data-title="Pengelolaan Kasus"
+                        data-image="<?= Yii::$app->request->baseUrl ?>/web/img/standar-pelayanan/layanan-pengelolaan-kasus.png"
+                    >
+                        <i class="bi bi-image"></i>
+                        Lihat Infografis
+                    </button>
                 </div>
 
             </div>
@@ -2210,6 +2531,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         Penyediaan tempat perlindungan sementara
                         berdasarkan hasil asesmen kebutuhan.
                     </p>
+                    <button
+                        type="button"
+                        class="sp2026-infographic-btn"
+                        data-title="Penampungan Sementara"
+                        data-image="<?= Yii::$app->request->baseUrl ?>/web/img/standar-pelayanan/layanan-penampungan-sementara.png"
+                    >
+                        <i class="bi bi-image"></i>
+                        Lihat Infografis
+                    </button>
                 </div>
 
             </div>
@@ -2237,6 +2567,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         Fasilitasi proses mediasi sesuai kebutuhan
                         dan ketentuan penanganan kasus.
                     </p>
+                    <button
+                        type="button"
+                        class="sp2026-infographic-btn"
+                        data-title="Mediasi"
+                        data-image="<?= Yii::$app->request->baseUrl ?>/web/img/standar-pelayanan/layanan-mediasi.png"
+                    >
+                        <i class="bi bi-image"></i>
+                        Lihat Infografis
+                    </button>
                 </div>
 
             </div>
@@ -2264,6 +2603,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         Pendampingan penerima manfaat sesuai
                         kebutuhan perlindungan dan pemulihan.
                     </p>
+                    <button
+                        type="button"
+                        class="sp2026-infographic-btn"
+                        data-title="Pendampingan Korban"
+                        data-image="<?= Yii::$app->request->baseUrl ?>/web/img/standar-pelayanan/layanan-pendampingan-korban.png"
+                    >
+                        <i class="bi bi-image"></i>
+                        Lihat Infografis
+                    </button>
                 </div>
 
             </div>
@@ -2309,7 +2657,166 @@ document.addEventListener('DOMContentLoaded', function () {
 
 </div>
 
-          <div class="layanan-video-card" data-aos="fade-up" data-aos-delay="150">
+          
+<!-- =========================================================
+     MODAL INFOGRAFIS STANDAR PELAYANAN
+========================================================= -->
+<div
+    id="sp2026InfographicModal"
+    class="sp2026-modal"
+    aria-hidden="true"
+>
+    <div class="sp2026-modal-backdrop" data-sp-close></div>
+
+    <div
+        class="sp2026-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sp2026ModalTitle"
+    >
+        <div class="sp2026-modal-header">
+            <div>
+                <span>Infografis Standar Pelayanan</span>
+                <h3 id="sp2026ModalTitle">Layanan DP3AKB</h3>
+            </div>
+
+            <button
+                type="button"
+                class="sp2026-modal-close"
+                data-sp-close
+                aria-label="Tutup infografis"
+            >
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="sp2026-modal-body">
+            <div class="sp2026-modal-image-wrap">
+                <div class="sp2026-image-loading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Memuat...</span>
+                    </div>
+                    <span>Memuat infografis...</span>
+                </div>
+
+                <img
+                    id="sp2026ModalImage"
+                    src=""
+                    alt=""
+                >
+            </div>
+        </div>
+
+        <div class="sp2026-modal-footer">
+            <div class="sp2026-modal-note">
+                <i class="bi bi-info-circle"></i>
+                Infografis resmi Standar Pelayanan DP3AKB Provinsi Sumatera Utara.
+            </div>
+
+            <a
+                href="#"
+                id="sp2026ModalDownload"
+                class="sp2026-modal-download"
+                download
+            >
+                <i class="bi bi-download"></i>
+                Download Infografis
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('sp2026InfographicModal');
+
+    if (!modal) {
+        return;
+    }
+
+    const modalTitle = document.getElementById('sp2026ModalTitle');
+    const modalImage = document.getElementById('sp2026ModalImage');
+    const modalDownload = document.getElementById('sp2026ModalDownload');
+    const loading = modal.querySelector('.sp2026-image-loading');
+    const openButtons = document.querySelectorAll('.sp2026-infographic-btn');
+    const closeButtons = modal.querySelectorAll('[data-sp-close]');
+
+    function resetLoading() {
+        loading.classList.remove('is-hidden');
+        loading.innerHTML =
+            '<div class="spinner-border text-primary" role="status">'
+            + '<span class="visually-hidden">Memuat...</span>'
+            + '</div>'
+            + '<span>Memuat infografis...</span>';
+    }
+
+    function openModal(button) {
+        const title = button.dataset.title || 'Infografis Standar Pelayanan';
+        const image = button.dataset.image || '';
+
+        if (!image) {
+            return;
+        }
+
+        modalTitle.textContent = title;
+        modalImage.classList.remove('is-loaded');
+        resetLoading();
+
+        modalImage.alt = 'Infografis ' + title;
+        modalDownload.href = image;
+
+        modalImage.onload = function () {
+            loading.classList.add('is-hidden');
+            modalImage.classList.add('is-loaded');
+        };
+
+        modalImage.onerror = function () {
+            loading.innerHTML =
+                '<i class="bi bi-exclamation-circle" '
+                + 'style="font-size:24px;color:#b4232f;"></i>'
+                + '<span>Infografis tidak dapat dimuat.</span>';
+        };
+
+        modalImage.src = image;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('sp2026-modal-open');
+    }
+
+    function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('sp2026-modal-open');
+
+        window.setTimeout(function () {
+            modalImage.src = '';
+            modalImage.classList.remove('is-loaded');
+            resetLoading();
+        }, 180);
+    }
+
+    openButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            openModal(this);
+        });
+    });
+
+    closeButtons.forEach(function (button) {
+        button.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (
+            event.key === 'Escape'
+            && modal.classList.contains('is-open')
+        ) {
+            closeModal();
+        }
+    });
+});
+</script>
+
+<div class="layanan-video-card" data-aos="fade-up" data-aos-delay="150">
             <div class="layanan-video-top">
               <div class="layanan-video-title">
                 <div class="layanan-video-icon">
