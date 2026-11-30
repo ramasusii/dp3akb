@@ -1525,21 +1525,21 @@ document.addEventListener('DOMContentLoaded', function () {
             'click',
             function () {
 
+                /*
+                 * Kalau user sedang mencari lalu memilih kategori,
+                 * keyword langsung direset supaya kategori yang dipilih
+                 * tampil penuh dan tidak tercampur dengan hasil pencarian.
+                 */
+                if (
+                    normalizeText(searchInput.value) !== ''
+                ) {
+                    searchInput.value = '';
+                }
+
                 activeFilter =
                     this.dataset.filter;
 
-                /*
-                 * Jika user sedang mengetik pencarian, hasil tetap
-                 * global. Tab yang dipilih baru berlaku setelah
-                 * pencarian dikosongkan.
-                 */
-                if (
-                    normalizeText(searchInput.value) === ''
-                ) {
-                    setActiveChip(activeFilter);
-                } else {
-                    setActiveChip('all');
-                }
+                setActiveChip(activeFilter);
 
                 updateDocuments();
             }
